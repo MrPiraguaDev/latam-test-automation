@@ -140,7 +140,7 @@ Los datos son **reutilizables entre escenarios**: la unicidad solo se exige al g
 - `findRandomPersonInPaises(paises)` — una persona al azar cuyo país de residencia esté en la lista (mercados LATAM).
 - `checkDuplicates(doc, nombre, apellido)` — verificación de unicidad en generación.
 
-### Ejecución en paralelo (bonus)
+### Ejecución en paralelo
 
 ```env
 PARALLEL_ENABLED=true
@@ -210,21 +210,6 @@ Reporte agregado de Serenity:
 ```
 automation/target/site/serenity/index.html
 ```
-
-### Nota sobre selectores reales
-
-Los selectores en [LatamFlightSearchPage.java](automation/src/test/java/com/greensqa/automation/screenplay/ui/LatamFlightSearchPage.java) parten de los `data-testid` y patrones públicos del sitio. LATAM cambia su DOM frecuentemente; ante un fallo, ese archivo es el único lugar donde tocar para actualizar locators.
-
----
-
-## Convenciones
-
-- `output/` y `.env` están en `.gitignore`; solo `.env.example` va al repo.
-- Las credenciales nunca van hardcodeadas.
-- Los reintentos por duplicado tienen un máximo de **3 por slot**; si los 3 fallan se descarta el slot y se reporta en el log.
-- El `.txt` exportado contiene **solo los registros insertados en esa ejecución**, no el histórico de la BD.
-
----
 
 ## Comandos rápidos
 
